@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/scans/{scanId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['type', 'findings', 'createdAt'])
+        && request.resource.data.type in ['email', 'password']
+        && request.resource.data.findings is int
+        && request.resource.data.findings >= 0
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "257949011094",
+    "project_id": "shadow-1f4a2",
+    "storage_bucket": "shadow-1f4a2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:257949011094:android:83cbb5be560594a8a706b7",
+        "android_client_info": {
+          "package_name": "com.example.shadow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDm7xetW4llIz5VYjmzfLj5zl9JCQbMQnY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
