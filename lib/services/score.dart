@@ -5,6 +5,7 @@ int penaltyFor(Scan scan) {
   return switch (scan.type) {
     ScanType.email => (scan.findings * 10).clamp(0, 40),
     ScanType.password => 30,
+    ScanType.image => 10,
   };
 }
 

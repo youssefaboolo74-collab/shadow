@@ -1,11 +1,12 @@
-enum ScanType { email, password }
+enum ScanType { email, password, image }
 
 class Scan {
   const Scan({required this.type, required this.findings});
 
   final ScanType type;
 
-  /// Number of breaches (email) or times seen in leaks (password).
+  /// Number of breaches (email) times seen in leaks (password)
+  /// or private items found (image).
   final int findings;
 
   factory Scan.fromJson(Map<String, dynamic> json) => Scan(

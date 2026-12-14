@@ -6,6 +6,7 @@ import '../services/score.dart';
 import '../widgets/error_retry.dart';
 import '../widgets/page_body.dart';
 import 'email_check_screen.dart';
+import 'image_scanner_screen.dart';
 import 'password_check_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -66,6 +67,14 @@ class DashboardScreen extends ConsumerWidget {
             title: const Text('Password check'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => open(const PasswordCheckScreen()),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.image_search),
+            title: const Text('Image scanner'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => open(const ImageScannerScreen()),
           ),
         ),
       ]),

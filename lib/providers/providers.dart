@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,6 +10,7 @@ import '../models/breach.dart';
 import '../models/scan.dart';
 import '../services/auth_service.dart';
 import '../services/breach_service.dart';
+import '../services/image_service.dart';
 import '../services/password_service.dart';
 import '../services/scan_repository.dart';
 
@@ -85,3 +87,27 @@ class PasswordCheck extends AutoDisposeAsyncNotifier<int?> {
 
 final passwordCheckProvider =
     AsyncNotifierProvider.autoDispose<PasswordCheck, int?>(PasswordCheck.new);
+
+class ImageCheck extends AutoDisposeAsyncNotifier<ImageReport?> {
+  @override
+  Future<ImageReport?> build() async => null;
+
+  Future<void> run(String path) async {
+    // Stay alive while the gallery is open and the image is processed.
+    final link = ref.keepAlive();
+    final repository = ref.read(scanRepositoryProvider);
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      final bytes = await File(path).readAsBytes();
+      final report = await ImageService().scan(path, bytes);
+      repository
+          ?.save(Scan(type: ScanType.image, findings: report.findings))
+          .ignore();
+      return report;
+    });
+    link.close();
+  }
+}
+
+final imageCheckProvider =
+    AsyncNotifierProvider.autoDispose<ImageCheck, ImageReport?>(ImageCheck.new);

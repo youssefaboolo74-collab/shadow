@@ -6,7 +6,7 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid
         && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly(['type', 'findings', 'createdAt'])
-        && request.resource.data.type in ['email', 'password']
+        && request.resource.data.type in ['email', 'password', 'image']
         && request.resource.data.findings is int
         && request.resource.data.findings >= 0
         && request.resource.data.createdAt == request.time;
