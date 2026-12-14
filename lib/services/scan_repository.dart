@@ -20,5 +20,9 @@ class ScanRepository {
       .orderBy('createdAt', descending: true)
       .limit(50)
       .snapshots()
-      .map((s) => s.docs.map((d) => Scan.fromJson(d.data())).toList());
+      .map((s) => s.docs.map((d) {
+            final data = d.data();
+            final time = data['createdAt'] as Timestamp?;
+            return Scan.fromJson(data, createdAt: time?.toDate());
+          }).toList());
 }

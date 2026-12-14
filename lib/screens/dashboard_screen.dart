@@ -1,21 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/scan.dart';
 import '../providers/providers.dart';
 import '../services/score.dart';
 import '../widgets/error_retry.dart';
 import '../widgets/page_body.dart';
+import '../widgets/score_ring.dart';
 import 'email_check_screen.dart';
 import 'image_scanner_screen.dart';
 import 'password_check_screen.dart';
+import 'plan_screen.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final scans = ref.watch(scansProvider);
+    final latest = latestScans(scans.valueOrNull ?? const []);
+
     void open(Widget screen) => Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => screen));
+
+    Widget tool(IconData icon, String title, ScanType type, Widget screen) {
+      final scan = latest[type];
+      return Card(
+        child: ListTile(
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: Text(scan == null ? 'Not checked yet' : resultText(scan)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => open(screen),
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -29,53 +48,31 @@ class DashboardScreen extends ConsumerWidget {
         ],
       ),
       body: PageBody(children: [
-        ref.watch(scansProvider).when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => ErrorRetry(
-                message: 'Could not load your history.',
-                onRetry: () => ref.invalidate(scansProvider),
-              ),
-              data: (scans) {
-                final score = privacyScore(scans);
-                if (score == null) {
-                  return const Text('No checks yet. Run your first one below.',
-                      textAlign: TextAlign.center);
-                }
-                return TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: score.toDouble()),
-                  duration: const Duration(milliseconds: 700),
-                  builder: (context, value, _) => Text(
-                    '${value.round()} / 100',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.displayMedium,
-                  ),
-                );
-              },
-            ),
+        scans.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => ErrorRetry(
+            message: 'Could not load your history.',
+            onRetry: () => ref.invalidate(scansProvider),
+          ),
+          data: (list) {
+            final score = privacyScore(list);
+            return score == null
+                ? const Text('No checks yet. Run your first one below.',
+                    textAlign: TextAlign.center)
+                : ScoreRing(score: score);
+          },
+        ),
         const SizedBox(height: 24),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.alternate_email),
-            title: const Text('Email check'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => open(const EmailCheckScreen()),
-          ),
-        ),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.password),
-            title: const Text('Password check'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => open(const PasswordCheckScreen()),
-          ),
-        ),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.image_search),
-            title: const Text('Image scanner'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => open(const ImageScannerScreen()),
-          ),
+        tool(Icons.alternate_email, 'Email check', ScanType.email,
+            const EmailCheckScreen()),
+        tool(Icons.password, 'Password check', ScanType.password,
+            const PasswordCheckScreen()),
+        tool(Icons.image_search, 'Image scanner', ScanType.image,
+            const ImageScannerScreen()),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: () => open(const PlanScreen()),
+          child: const Text('Action plan and history'),
         ),
       ]),
     );
