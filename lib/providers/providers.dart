@@ -7,9 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/breach.dart';
+import '../models/chat_message.dart';
 import '../models/scan.dart';
 import '../services/auth_service.dart';
 import '../services/breach_service.dart';
+import '../services/chat_repository.dart';
 import '../services/image_service.dart';
 import '../services/password_service.dart';
 import '../services/scan_repository.dart';
@@ -111,3 +113,14 @@ class ImageCheck extends AutoDisposeAsyncNotifier<ImageReport?> {
 
 final imageCheckProvider =
     AsyncNotifierProvider.autoDispose<ImageCheck, ImageReport?>(ImageCheck.new);
+
+final chatRepositoryProvider = Provider<ChatRepository?>((ref) {
+  final user = ref.watch(userProvider).valueOrNull;
+  if (user == null) return null;
+  final name = (user.email ?? 'user').split('@').first;
+  return ChatRepository(FirebaseFirestore.instance, user.uid, name);
+});
+
+final messagesProvider = StreamProvider<List<ChatMessage>>(
+  (ref) => ref.watch(chatRepositoryProvider)?.watch() ?? Stream.value([]),
+);

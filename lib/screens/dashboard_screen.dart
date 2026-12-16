@@ -7,6 +7,7 @@ import '../services/score.dart';
 import '../widgets/error_retry.dart';
 import '../widgets/page_body.dart';
 import '../widgets/score_ring.dart';
+import 'chat_screen.dart';
 import 'email_check_screen.dart';
 import 'image_scanner_screen.dart';
 import 'password_check_screen.dart';
@@ -69,6 +70,15 @@ class DashboardScreen extends ConsumerWidget {
             const PasswordCheckScreen()),
         tool(Icons.image_search, 'Image scanner', ScanType.image,
             const ImageScannerScreen()),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.forum),
+            title: const Text('Community chat'),
+            subtitle: const Text('Talk with other users in real time'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => open(const ChatScreen()),
+          ),
+        ),
         const SizedBox(height: 16),
         FilledButton(
           onPressed: () => open(const PlanScreen()),

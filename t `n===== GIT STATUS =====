@@ -1,0 +1,22 @@
+warning: in the working copy of 'firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/main.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pubspec.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pubspec.yaml', LF will be replaced by CRLF the next time Git touches it
+ android/app/src/main/AndroidManifest.xml |  5 [32m++++[m[31m-[m
+ firebase.json                            | 26 [32m+++++++++++++++++++++++[m[31m-[m
+ firestore.rules                          | 31 [32m+++++++++++++++++++++++++[m[31m----[m
+ lib/main.dart                            | 34 [32m+++++++++++++++++++++++++++++[m[31m---[m
+ pubspec.lock                             | 24 [32m++++++++++++++++++++++[m
+ pubspec.yaml                             |  1 [32m+[m
+ 6 files changed, 112 insertions(+), 9 deletions(-)
+warning: in the working copy of 'firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/main.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pubspec.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pubspec.yaml', LF will be replaced by CRLF the next time Git touches it
+ android/app/src/main/AndroidManifest.xml |  5 [32m++++[m[31m-[m
+ firebase.json                            | 26 [32m+++++++++++++++++++++++[m[31m-[m
+ firestore.rules                          | 31 [32m+++++++++++++++++++++++++[m[31m----[m
+ lib/main.dart                            | 34 [32m+++++++++++++++++++++++++++++[m[31m---[m
+ pubspec.lock                             | 24 [32m++++++++++++++++++++++[m
+ pubspec.yaml                             |  1 [32m+[m
+ 6 files changed, 112 insertions(+), 9 deletions(-)

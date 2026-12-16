@@ -67,7 +67,7 @@ class _State extends ConsumerState<ImageScannerScreen> {
         if (check.isLoading)
           const Center(child: CircularProgressIndicator())
         else if (check.hasError)
-          ErrorRetry(message: 'Could not read this image.', onRetry: _pick)
+          ErrorRetry(message: 'Could not read this image: ${check.error}', onRetry: _pick)
         else if (check.valueOrNull case final report?) ...[
           Image.file(File(report.path), height: 240),
           const SizedBox(height: 12),
